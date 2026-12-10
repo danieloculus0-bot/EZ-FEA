@@ -18,13 +18,13 @@
 
 **EZ-FEA is evolving into an assembly-aware engineering analysis system** built on genuine Gmsh meshing and CalculiX physics. The goal is to take an imported CAD assembly from **geometry → detected mates → confirmed mechanical joints → meaningful loads and restraints → independently checked structural results**, without requiring engineers to manually reconstruct every connection.
 
-EZ-FEA is part of the broader **Axiom engineering software suite**. Its future BEAN integration should explain geometric evidence, help review joints, and flag questionable assumptions; the actual structural calculations remain the responsibility of the physics engine. The [educational browser demo](https://danieloculus0-bot.github.io/EZ-FEA/) is separate from native 3D solving and must never be represented as a live arbitrary-CAD solver.
+EZ-FEA is part of the broader **Axiom engineering software suite**. Its future BEAN integration should explain geometric evidence, help review joints, and flag questionable assumptions; the actual structural calculations remain the responsibility of the physics engine. The educational browser demo is separate from native 3D solving and must never be represented as a live arbitrary-CAD solver.
 
 ## Featured demonstration: the real Warren truss, not the toy beam
 
-The [EZ-FEA GitHub Pages homepage](https://danieloculus0-bot.github.io/EZ-FEA/) now opens directly on our **10-member Warren steel truss**. It is again an **interactive modeling workbench**, not a locked read-only specimen: orbit/zoom the model, change truss dimensions, square-bar cross sections, applied load, nominal elastic/yield properties and left/right constraint directions, and export the edited mesh or JSON setup. The same page supports uploading your own STEP/STL/OBJ for 3D inspection and visual HOLD/LOAD markers, plus the previously working live eight-element browser beam FE calculator. The page retrieves an **SHA-256-verified tessellation of the actual fused STEP** from a passing native functional-acceptance workflow and keeps the run link with the measurements. If the current CAD mesh is temporarily unavailable, the page labels its original-geometry-recipe reconstruction instead of impersonating a verified native mesh.
+The EZ-FEA GitHub Pages homepage now opens directly on our **10-member Warren steel truss**. It is again an **interactive modeling workbench**, not a locked read-only specimen: orbit/zoom the model, change truss dimensions, square-bar cross sections, applied load, nominal elastic/yield properties and left/right constraint directions, and export the edited mesh or JSON setup. The same page supports uploading your own STEP/STL/OBJ for 3D inspection and visual HOLD/LOAD markers, plus the previously working live eight-element browser beam FE calculator. The page retrieves an **SHA-256-verified tessellation of the actual fused STEP** from a passing native functional-acceptance workflow and keeps the run link with the measurements. If the current CAD mesh is temporarily unavailable, the page labels its original-geometry-recipe reconstruction instead of impersonating a verified native mesh.
 
-The **[old 2D beam calculator remains available separately](https://danieloculus0-bot.github.io/EZ-FEA/beam-lab.html)** for education; it is no longer the headline example. The original truss's numerical stress/displacement and force/moment equilibrium values come from a genuine Gmsh/CalculiX run and are **cleared immediately when any truss input changes**. Browser edits generate a new geometric preview and exportable setup, **not** a silently recomputed 3D FEA solution; the exported un-fused preview STL is not an approved CAD weldment. The browser beam mode genuinely recalculates its limited 2D beam finite-element equations. The full 3D solve still requires the native desktop application.
+The **old 2D beam calculator remains available separately** for education; it is no longer the headline example. The original truss's numerical stress/displacement and force/moment equilibrium values come from a genuine Gmsh/CalculiX run and are **cleared immediately when any truss input changes**. Browser edits generate a new geometric preview and exportable setup, **not** a silently recomputed 3D FEA solution; the exported un-fused preview STL is not an approved CAD weldment. The browser beam mode genuinely recalculates its limited 2D beam finite-element equations. The full 3D solve still requires the native desktop application.
 
 The complete published truss comes from the existing [functional-acceptance workflow](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/functional-pass.yml), which independently validates original CAD SHA256, C3D10 mesh, solver output and support-reaction equilibrium. GitHub Pages deploys only that verified artifact. This is a **fused, perfectly continuous solid-bar** model, not validation of individual welds or hollow tube joints.
 
@@ -93,7 +93,7 @@ The system must support *connection graphs*, not assume every assembly is one si
 
 ### Joint Matrix — usable development preview
 
-**[Open the Joint Matrix spreadsheet workbench](https://danieloculus0-bot.github.io/EZ-FEA/joint-matrix.html)** · [Detailed workflow and limitations](docs/JOINT_MATRIX.md)
+[Detailed workflow and limitations](docs/JOINT_MATRIX.md)
 
 | Available today | Planned next |
 |---|---|
@@ -128,7 +128,7 @@ The preview begins with clearly labeled **sample joints**; it can also import th
 - **Real separable contact proofs:** a controlled two-brick C3D8 test transferred **962.7 N** through CalculiX frictionless contact under compression and no meaningful load during separation. A later constrained two-part STEP/C3D10 experiment also retained **zero shared nodes** and transferred compression through its detected CAD interface. These are verified prototypes, **not** a generalized assembly/contact solver. [Pressure/contact evidence](docs/PRESSURE_CONTACT.md) · [STEP experiment](https://github.com/danieloculus0-bot/EZ-FEA/actions/runs/39509089816).
 - **Grounded STEP assembly mate graph + Joint Matrix prototype:** auto-detect candidate opposing planar CAD mates, preserve part/face IDs and reachability from a grounded component, and review joints in an Excel-like dropdown / drag-to-fill grid. Geometry never guesses welded/bolted/pinned physics. The new controlled **reviewed Contact only** connector maps a separately selected experimental physics model into real two-body contact. [Joint Matrix instructions](docs/JOINT_MATRIX.md) · [contact bridge](docs/REVIEWED_ASSEMBLY_CONTACT.md).
 - Six native frame specimens and repeatable multi-grid mesh refinement; C3D4/C3D10 element-order studies have independent CI.
-- [Browser demo](https://danieloculus0-bot.github.io/EZ-FEA/) performs simplified beam physics and displays archived native results. Arbitrary uploaded CAD is **preview only**.
+- Browser demo performs simplified beam physics and displays archived native results. Arbitrary uploaded CAD is **preview only**.
 
 ## Run and test
 
@@ -145,7 +145,7 @@ python -m ezfea.assembly_mates path/to/assembly.step --out mates.json
 python -m scripts.build_assembly_mate_evidence --out runs/mate_review
 ```
 
-Open the [Joint Matrix](https://danieloculus0-bot.github.io/EZ-FEA/joint-matrix.html), choose **Import scanned joints JSON**, and select the generated `mates.json` or `joint_matrix.json`. The workbench initially displays sample rows until you import actual evidence. For automated verification, see [Tests](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/test.yml), [Mate Detection](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/assembly-mate-review.yml), and [Native Contact](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/step-contact.yml).
+Open the Joint Matrix, choose **Import scanned joints JSON**, and select the generated `mates.json` or `joint_matrix.json`. The workbench initially displays sample rows until you import actual evidence. For automated verification, see [Tests](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/test.yml), [Mate Detection](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/assembly-mate-review.yml), and [Native Contact](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/step-contact.yml).
 
 ## BEAN learns from independently held-out native FEA (October 26, 2026)
 
@@ -168,7 +168,7 @@ The [**EZ-FEA smoke workflow**](https://github.com/danieloculus0-bot/EZ-FEA/acti
 - [12 native analytical axial and bending comparison solves](https://github.com/danieloculus0-bot/EZ-FEA/actions/runs/39505678274): at 7 mm mesh, **C3D10** cantilever deflection was 0.200384 mm against an Euler–Bernoulli reference of 0.200000 mm (0.192% difference). At the same fixed material stress point, C3D10 produced 18.979 MPa against a 19.3644 MPa analytical bending stress (1.99% difference). C3D4 was much too stiff at this mesh density.
 - [Automated native analytical benchmark workflow](https://github.com/danieloculus0-bot/EZ-FEA/actions/workflows/analytic-stress-benchmark.yml) now tests tensile and bending behavior independently of the solver code; full details, limits and methods remain in [engineering validation notes](docs/VALIDATION.md).
 
-These measurements support a limited experimental solver regression baseline, **not** general-purpose engineering certification. The [browser demo](https://danieloculus0-bot.github.io/EZ-FEA/) is deliberately unchanged.
+These measurements support a limited experimental solver regression baseline, **not** general-purpose engineering certification. The browser demo is deliberately unchanged.
 
 ## Unverified and out of scope
 
@@ -193,11 +193,11 @@ These measurements support a limited experimental solver regression baseline, **
 
 ## Reference
 
-- [Browser demo](https://danieloculus0-bot.github.io/EZ-FEA/)
+
 - [Validation report](docs/VALIDATION.md)
 - [Native pressure & separable contact evidence](docs/PRESSURE_CONTACT.md)
 - [Grounded assembly Joint Matrix and real STEP mate-detection test](docs/JOINT_MATRIX.md)
-- [Standalone Joint Matrix workbench](https://danieloculus0-bot.github.io/EZ-FEA/joint-matrix.html)
+
 - [Native STEP mate-scanner source](ezfea/assembly_mates.py) · [Joint Matrix model](ezfea/joint_matrix.py)
 - [Mesh refinement code](ezfea/convergence.py)
 - [**Archived full README: development history, experiments and original setup details**](docs/archive/README_2026-10-20_before_refresh.md)
